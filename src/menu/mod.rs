@@ -161,6 +161,8 @@ pub struct MenuSettings {
     /// Calls the completer using only the line buffer difference difference
     /// after the menu was activated
     only_buffer_difference: bool,
+    /// Controls whether a menu closes when the buffer becomes empty
+    close_on_empty: bool,
 }
 
 impl Default for MenuSettings {
@@ -170,6 +172,7 @@ impl Default for MenuSettings {
             color: MenuTextStyle::default(),
             marker: "| ".to_string(),
             only_buffer_difference: false,
+            close_on_empty: true,
         }
     }
 }
@@ -200,6 +203,13 @@ impl MenuSettings {
     #[must_use]
     pub fn with_only_buffer_difference(mut self, only_buffer_difference: bool) -> Self {
         self.only_buffer_difference = only_buffer_difference;
+        self
+    }
+
+    /// MenuSettings builder with close_on_empty
+    #[must_use]
+    pub fn with_close_on_empty(mut self, close_on_empty: bool) -> Self {
+        self.close_on_empty = close_on_empty;
         self
     }
 }
@@ -267,6 +277,13 @@ pub trait MenuBuilder: Menu + Sized {
     #[must_use]
     fn with_only_buffer_difference(mut self, only_buffer_difference: bool) -> Self {
         self.settings_mut().only_buffer_difference = only_buffer_difference;
+        self
+    }
+
+    /// Menu builder with new value for close_on_empty
+    #[must_use]
+    fn with_close_on_empty(mut self, close_on_empty: bool) -> Self {
+        self.settings_mut().close_on_empty = close_on_empty;
         self
     }
 }

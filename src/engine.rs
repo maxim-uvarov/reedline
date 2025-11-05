@@ -1210,7 +1210,11 @@ impl Reedline {
                         }
                     }
                     if self.editor.line_buffer().get_buffer().is_empty() {
-                        menu.menu_event(MenuEvent::Deactivate);
+                        if menu.settings().close_on_empty {
+                            menu.menu_event(MenuEvent::Deactivate);
+                        } else {
+                            menu.menu_event(MenuEvent::Edit(self.quick_completions));
+                        }
                     } else {
                         menu.menu_event(MenuEvent::Edit(self.quick_completions));
                     }
